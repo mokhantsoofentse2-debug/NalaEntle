@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NALAENTLE | Services &amp; Approach - Page 3</title>
+  <style>
+    :root {
+      --navy: #081833;
+      --gold: #cca566;
+      --gold-light: #e2be81;
+      --white: #ffffff;
+      --text-dark: #141b29;
+      --text-muted: #5a6577;
+      --bg-outer: #e9edf3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      color: var(--text-dark);
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    /* Artistic Side Navigation Arrows */
+    .side-nav-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+      padding: 16px 10px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    .side-nav-arrow.left {
+      left: max(14px, calc(50vw - 505px));
+    }
+
+    .side-nav-arrow.right {
+      right: max(14px, calc(50vw - 505px));
+    }
+
+    .side-nav-arrow svg {
+      width: 68px;
+      height: 150px;
+      overflow: visible;
+      filter: drop-shadow(0 8px 18px rgba(8, 24, 51, 0.22));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    .side-nav-arrow .arrow-diamond {
+      transform-origin: center;
+      transition: transform 0.45s ease, fill 0.35s ease;
+    }
+
+    .side-nav-arrow .arrow-chevron {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .side-nav-arrow .arrow-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--navy);
+      opacity: 0.88;
+      transition: opacity 0.3s ease, letter-spacing 0.3s ease, color 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .side-nav-arrow:hover {
+      filter: drop-shadow(0 0 14px rgba(166, 127, 66, 0.45));
+    }
+
+    .side-nav-arrow.left:hover .arrow-chevron {
+      transform: translateX(-6px);
+    }
+
+    .side-nav-arrow.right:hover .arrow-chevron {
+      transform: translateX(6px);
+    }
+
+    .side-nav-arrow:hover .arrow-diamond {
+      fill: rgba(204, 165, 102, 0.35);
+    }
+
+    .side-nav-arrow:hover .arrow-label {
+      opacity: 1;
+      color: #a67f42;
+      letter-spacing: 0.24em;
+    }
+
+    /* Top Action Bar (hidden when printing) */
+    .toolbar {
+      width: 100%;
+      max-width: 794px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      background-color: var(--navy);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .tool-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Brochure Sheet */
+    .page-sheet {
+      width: 100%;
+      max-width: 794px;
+      min-height: 1123px;
+      background-color: var(--white);
+      box-shadow: 0 18px 45px rgba(8, 24, 51, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Top Navy & Gold Header */
+    .doc-header {
+      background-color: var(--navy);
+      padding: 24px 40px 20px;
+      text-align: center;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .diamond-emblem {
+      width: 48px;
+      height: 48px;
+      transform: rotate(45deg);
+      border: 1.8px solid var(--gold);
+      position: relative;
+    }
+
+    .diamond-emblem::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 1.8px;
+      background-color: var(--gold);
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+    }
+
+    .diamond-emblem::after {
+      content: "";
+      position: absolute;
+      height: 100%;
+      width: 1.8px;
+      background-color: var(--gold);
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+    }
+
+    .brand-name {
+      font-size: clamp(1.85rem, 4vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    .header-subtitle {
+      margin-top: 7px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    /* Main Content Area */
+    .doc-body {
+      flex: 1;
+      padding: 32px 54px 36px;
+    }
+
+    .section-heading {
+      display: inline-block;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.03em;
+      padding-bottom: 5px;
+      border-bottom: 3px solid var(--gold);
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    /* 8 Services List */
+    .services-list {
+      margin-bottom: 26px;
+    }
+
+    .service-row {
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .service-row:hover {
+      background-color: rgba(204, 165, 102, 0.12);
+      transform: translateX(3px);
+    }
+
+    .service-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.32;
+    }
+
+    .service-summary {
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      line-height: 1.38;
+    }
+
+    /* Dark Navy Approach Box */
+    .approach-box {
+      background-color: var(--navy);
+      border-radius: 14px;
+      padding: 22px 28px 26px;
+      color: var(--white);
+      margin-bottom: 24px;
+      box-shadow: 0 8px 20px rgba(8, 24, 51, 0.14);
+    }
+
+    .approach-heading {
+      display: inline-block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      padding-bottom: 4px;
+      border-bottom: 2.5px solid var(--gold);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .approach-steps {
+      list-style: none;
+    }
+
+    .approach-step {
+      font-size: 0.94rem;
+      line-height: 1.56;
+      color: var(--white);
+      padding: 2px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .approach-step:hover {
+      background-color: rgba(204, 165, 102, 0.14);
+      color: var(--gold-light);
+    }
+
+    /* Contact Us Today Section */
+    .contact-heading {
+      display: inline-block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.03em;
+      padding-bottom: 4px;
+      border-bottom: 2.5px solid var(--gold);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .contact-details {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .contact-details a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-details a:hover {
+      text-decoration: underline;
+      color: var(--navy);
+    }
+
+    .experience-caption {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.42;
+    }
+
+    /* Bottom Gold Footer */
+    .doc-footer {
+      background-color: var(--gold);
+      color: var(--navy);
+      text-align: center;
+      padding: 15px 24px 14px;
+    }
+
+    .footer-contact {
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px 10px;
+      margin-bottom: 5px;
+    }
+
+    .footer-contact a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .footer-contact a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* Inquiry Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 14, 31, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--white);
+      border-top: 5px solid var(--gold);
+      border-radius: 10px;
+      max-width: 440px;
+      width: 100%;
+      padding: 26px;
+      color: var(--text-dark);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      color: var(--navy);
+      font-size: 1.15rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: var(--navy);
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--navy);
+      color: var(--gold);
+      border: none;
+      border-radius: 6px;
+      padding: 11px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.93;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy);
+      min-height: 18px;
+    }
+
+    /* Responsive adjustments so arrows never overlap the brochure sheet */
+    @media (max-width: 1020px) {
+      .side-nav-arrow {
+        position: static;
+        transform: none;
+        flex-direction: row;
+        padding: 8px 16px;
+        background: var(--navy);
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        border-radius: 40px;
+        box-shadow: 0 6px 16px rgba(8, 24, 51, 0.2);
+      }
+
+      .side-nav-arrow .arrow-label {
+        color: var(--gold);
+      }
+
+      .side-nav-arrow svg {
+        width: 42px;
+        height: 42px;
+      }
+
+      .mobile-nav-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        max-width: 794px;
+        margin-bottom: 14px;
+      }
+    }
+
+    @media (min-width: 1021px) {
+      .mobile-nav-row {
+        display: contents;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .doc-body {
+        padding: 26px 22px 30px;
+      }
+
+      .doc-header {
+        padding: 20px 18px 16px;
+      }
+
+      .approach-box {
+        padding: 18px 20px 22px;
+      }
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+
+      .toolbar,
+      .side-nav-arrow,
+      .mobile-nav-row {
+        display: none !important;
+      }
+
+      .page-sheet {
+        box-shadow: none;
+        max-width: 100%;
+        min-height: 100vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Helper Toolbar -->
+  <div class="toolbar">
+    <button type="button" class="tool-btn" id="openInquiryBtn">Quick Inquiry</button>
+    <button type="button" class="tool-btn" id="printBtn">Print / Save as PDF</button>
+  </div>
+
+  <div class="mobile-nav-row">
+    <!-- LEFT ARTISTIC ARROW (Replace href="#" with your target page URL) -->
+    <a href="#previous-page" class="side-nav-arrow left" aria-label="Previous Page">
+      <svg viewBox="0 0 80 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Top & Bottom Ornamental Filigree Lines -->
+        <path d="M58 14 C58 42, 42 54, 42 74" stroke="#a67f42" stroke-width="1.3" stroke-opacity="0.7" />
+        <path d="M58 166 C58 138, 42 126, 42 106" stroke="#a67f42" stroke-width="1.3" stroke-opacity="0.7" />
+        <circle cx="58" cy="12" r="2.6" fill="#a67f42" />
+        <circle cx="58" cy="168" r="2.6" fill="#a67f42" />
+
+        <!-- Outer Art-Deco Diamond Frame -->
+        <polygon class="arrow-diamond" points="42,52 68,90 42,128 16,90" stroke="#a67f42" stroke-width="1.6" fill="rgba(8, 24, 51, 0.92)" />
+        <!-- Inner Crosshair Accent matching brand emblem -->
+        <line x1="42" y1="62" x2="42" y2="118" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.5" />
+        <line x1="24" y1="90" x2="60" y2="90" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.5" />
+
+        <!-- Double-Layered Artistic Chevron -->
+        <g class="arrow-chevron">
+          <polyline points="46,72 28,90 46,108" stroke="#dfb97a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points="53,77 40,90 53,103" stroke="#cca566" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="22,90 27,86 27,94" fill="#dfb97a" />
+        </g>
+      </svg>
+      <span class="arrow-label">Prev</span>
+    </a>
+
+    <!-- RIGHT ARTISTIC ARROW (Replace href="#" with your target page URL) -->
+    <a href="#next-page" class="side-nav-arrow right" aria-label="Next Page">
+      <svg viewBox="0 0 80 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Top & Bottom Ornamental Filigree Lines -->
+        <path d="M22 14 C22 42, 38 54, 38 74" stroke="#a67f42" stroke-width="1.3" stroke-opacity="0.7" />
+        <path d="M22 166 C22 138, 38 126, 38 106" stroke="#a67f42" stroke-width="1.3" stroke-opacity="0.7" />
+        <circle cx="22" cy="12" r="2.6" fill="#a67f42" />
+        <circle cx="22" cy="168" r="2.6" fill="#a67f42" />
+
+        <!-- Outer Art-Deco Diamond Frame -->
+        <polygon class="arrow-diamond" points="38,52 64,90 38,128 12,90" stroke="#a67f42" stroke-width="1.6" fill="rgba(8, 24, 51, 0.92)" />
+        <!-- Inner Crosshair Accent matching brand emblem -->
+        <line x1="38" y1="62" x2="38" y2="118" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.5" />
+        <line x1="20" y1="90" x2="56" y2="90" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.5" />
+
+        <!-- Double-Layered Artistic Chevron -->
+        <g class="arrow-chevron">
+          <polyline points="34,72 52,90 34,108" stroke="#dfb97a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points="27,77 40,90 27,103" stroke="#cca566" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="58,90 53,86 53,94" fill="#dfb97a" />
+        </g>
+      </svg>
+      <span class="arrow-label">Next</span>
+    </a>
+  </div>
+
+  <!-- Page 3 Sheet -->
+  <article class="page-sheet">
+    <div>
+      <!-- Header -->
+      <header class="doc-header">
+        <div class="logo-wrap">
+          <div class="diamond-emblem" aria-hidden="true"></div>
+        </div>
+        <h1 class="brand-name">NALAENTLE</h1>
+        <div class="brand-sub">BUSINESS CONSULTING</div>
+        <div class="header-subtitle">SERVICES &amp; APPROACH</div>
+      </header>
+
+      <!-- Main Body -->
+      <main class="doc-body">
+        <!-- Our Services -->
+        <section aria-labelledby="our-services-heading" class="services-list">
+          <h2 id="our-services-heading" class="section-heading">OUR SERVICES</h2>
+
+          <div class="service-row" data-service="Leadership Coaching & Training">
+            <div class="service-name">1. Leadership Coaching &amp; Training</div>
+            <p class="service-summary">Confident, accountable, people-centred leaders at all levels.</p>
+          </div>
+
+          <div class="service-row" data-service="Talent Management Training & Coaching">
+            <div class="service-name">2. Talent Management Training &amp; Coaching</div>
+            <p class="service-summary">Attract, develop, retain talent. Succession, career growth + coaching.</p>
+          </div>
+
+          <div class="service-row" data-service="Health and Safety Training">
+            <div class="service-name">3. Health and Safety Training</div>
+            <p class="service-summary">Practical, compliant training for a safety-first culture.</p>
+          </div>
+
+          <div class="service-row" data-service="HR Consulting">
+            <div class="service-name">4. HR Consulting</div>
+            <p class="service-summary">HR strategy, policies, structures, employee relations, audits.</p>
+          </div>
+
+          <div class="service-row" data-service="AI Training">
+            <div class="service-name">5. AI Training</div>
+            <p class="service-summary">Practical AI for leaders and teams &mdash; productivity and innovation.</p>
+          </div>
+
+          <div class="service-row" data-service="Drone Training">
+            <div class="service-name">6. Drone Training</div>
+            <p class="service-summary">Foundational drone skills for safe, compliant business use.</p>
+          </div>
+
+          <div class="service-row" data-service="Performance Management Training & Coaching">
+            <div class="service-name">7. Performance Management Training &amp; Coaching</div>
+            <p class="service-summary">Goals, feedback, coaching + fair systems. Coaching for managers &amp; staff.</p>
+          </div>
+
+          <div class="service-row" data-service="Business Strategy Consulting">
+            <div class="service-name">8. Business Strategy Consulting</div>
+            <p class="service-summary">Vision, direction, planning and execution support.</p>
+          </div>
+        </section>
+
+        <!-- Our Approach -->
+        <section class="approach-box" aria-labelledby="our-approach-heading">
+          <h2 id="our-approach-heading" class="approach-heading">OUR APPROACH</h2>
+          <ul class="approach-steps">
+            <li class="approach-step">1. Diagnose &mdash; Listen first, understand your business and goals.</li>
+            <li class="approach-step">2. Design &mdash; Tailored solution, not off-the-shelf.</li>
+            <li class="approach-step">3. Deliver &mdash; Practical tools your team can use immediately.</li>
+            <li class="approach-step">4. Embed &mdash; Support implementation and behaviour change.</li>
+            <li class="approach-step">5. Measure &mdash; Visible improvement in performance and results.</li>
+          </ul>
+        </section>
+
+        <!-- Contact Us Today -->
+        <section aria-labelledby="contact-heading">
+          <h2 id="contact-heading" class="contact-heading">CONTACT US TODAY</h2>
+          <div class="contact-details">
+            <div>Phone: <a href="tel:0691291439">069 129 1439</a></div>
+            <div>Email: <a href="mailto:info@nalaentlesolutions.com">info@nalaentlesolutions.com</a></div>
+            <div>Website: <a href="https://www.nalaentle.com" target="_blank" rel="noopener noreferrer">www.nalaentle.com</a></div>
+          </div>
+          <p class="experience-caption">
+            Nalaentle Business Consulting &mdash; Founded by leaders with 20+ Years<br />
+            of Business &amp; Executive Experience.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="doc-footer">
+      <div class="footer-contact">
+        <span>Phone <a href="tel:0691291439">069 129 1439</a></span>
+        <span>&bull;</span>
+        <span><a href="mailto:info@nalaentlesolutions.com">info@nalaentlesolutions.com</a></span>
+        <span>&bull;</span>
+        <span><a href="https://www.nalaentle.com" target="_blank" rel="noopener noreferrer">www.nalaentle.com</a></span>
+      </div>
+      <div class="footer-meta">
+        Page 3 &nbsp;&bull;&nbsp; We help businesses grow, innovate, and succeed
+      </div>
+    </footer>
+  </article>
+
+  <!-- Inquiry Modal -->
+  <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Request a Consultation</h3>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <form id="consultForm">
+        <div class="form-group">
+          <label for="nameInput">Your Name</label>
+          <input type="text" id="nameInput" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label for="contactInput">Email or Phone</label>
+          <input type="text" id="contactInput" required placeholder="you@company.com or 069..." />
+        </div>
+        <div class="form-group">
+          <label for="serviceDropdown">Service</label>
+          <select id="serviceDropdown">
+            <option value="Leadership Coaching & Training">1. Leadership Coaching &amp; Training</option>
+            <option value="Talent Management Training & Coaching">2. Talent Management Training &amp; Coaching</option>
+            <option value="Health and Safety Training">3. Health and Safety Training</option>
+            <option value="HR Consulting">4. HR Consulting</option>
+            <option value="AI Training">5. AI Training</option>
+            <option value="Drone Training">6. Drone Training</option>
+            <option value="Performance Management Training & Coaching">7. Performance Management Training &amp; Coaching</option>
+            <option value="Business Strategy Consulting">8. Business Strategy Consulting</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="notesInput">Notes</label>
+          <textarea id="notesInput" rows="3" placeholder="Share any context or goals..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send via Email</button>
+        <div class="status-msg" id="formStatus"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("inquiryModal");
+    const openInquiryBtn = document.getElementById("openInquiryBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const serviceDropdown = document.getElementById("serviceDropdown");
+    const consultForm = document.getElementById("consultForm");
+    const formStatus = document.getElementById("formStatus");
+
+    openInquiryBtn.addEventListener("click", () => {
+      formStatus.textContent = "";
+      modal.classList.add("open");
+    });
+
+    closeModalBtn.addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    // Clicking any of the 8 services opens the inquiry form with that service pre-selected
+    document.querySelectorAll(".service-row").forEach((row) => {
+      row.addEventListener("click", () => {
+        const selected = row.getAttribute("data-service");
+        if (selected) serviceDropdown.value = selected;
+        formStatus.textContent = "";
+        modal.classList.add("open");
+      });
+    });
+
+    consultForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("nameInput").value.trim();
+      const contact = document.getElementById("contactInput").value.trim();
+      const service = serviceDropdown.value;
+      const notes = document.getElementById("notesInput").value.trim();
+
+      const subject = encodeURIComponent(`Consultation Request: ${service} - ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nContact: ${contact}\nService: ${service}\n\nNotes:\n${notes}`
+      );
+
+      formStatus.textContent = "Opening your email client...";
+      window.location.href = `mailto:info@nalaentlesolutions.com?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
