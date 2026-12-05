@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NALAENTLE | Business Profile • About Us - Page 2</title>
+  <title>NALAENTLE | Business Consulting &amp; Training</title>
   <style>
     :root {
-      --navy: #081833;
+      --navy-bg: #081833;
+      --navy-card: #0e2449;
       --gold: #cca566;
-      --gold-light: #e2be81;
+      --gold-light: #dfb97a;
       --white: #ffffff;
-      --text-dark: #141b29;
-      --bg-outer: #e9edf3;
+      --muted: #b9c5d8;
+      --border-gold: rgba(204, 165, 102, 0.45);
     }
 
     * {
@@ -21,18 +22,29 @@
     }
 
     body {
-      background-color: var(--bg-outer);
-      color: var(--text-dark);
+      background-color: #040d1d;
+      color: var(--white);
       font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      justify-content: center;
+      align-items: flex-start;
       min-height: 100vh;
-      padding: 24px 16px;
+      padding: 20px;
       overflow-x: hidden;
     }
 
-    /* Artistic Previous-Page Navigation Arrow */
+    /* Wrapper to house the poster and flanking artistic arrows */
+    .page-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      width: 100%;
+      max-width: 1080px;
+      position: relative;
+    }
+
+    /* Artistic Side Navigation Arrows */
     .side-nav-arrow {
       position: fixed;
       top: 50%;
@@ -43,20 +55,24 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--navy);
+      color: var(--gold);
       padding: 16px 10px;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
     }
 
     .side-nav-arrow.left {
-      left: max(14px, calc(50vw - 505px));
+      left: max(16px, calc(50vw - 470px));
+    }
+
+    .side-nav-arrow.right {
+      right: max(16px, calc(50vw - 470px));
     }
 
     .side-nav-arrow svg {
       width: 68px;
       height: 150px;
       overflow: visible;
-      filter: drop-shadow(0 8px 18px rgba(8, 24, 51, 0.22));
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
     }
 
@@ -71,101 +87,93 @@
 
     .side-nav-arrow .arrow-label {
       font-size: 0.72rem;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--navy);
-      opacity: 0.88;
+      color: var(--gold);
+      opacity: 0.85;
       transition: opacity 0.3s ease, letter-spacing 0.3s ease, color 0.3s ease;
       white-space: nowrap;
     }
 
+    /* Hover States */
     .side-nav-arrow:hover {
-      filter: drop-shadow(0 0 14px rgba(166, 127, 66, 0.45));
+      filter: drop-shadow(0 0 16px rgba(204, 165, 102, 0.45));
     }
 
     .side-nav-arrow.left:hover .arrow-chevron {
       transform: translateX(-6px);
     }
 
+    .side-nav-arrow.right:hover .arrow-chevron {
+      transform: translateX(6px);
+    }
+
     .side-nav-arrow:hover .arrow-diamond {
-      fill: rgba(204, 165, 102, 0.35);
+      fill: rgba(204, 165, 102, 0.22);
     }
 
     .side-nav-arrow:hover .arrow-label {
       opacity: 1;
-      color: #a67f42;
+      color: var(--gold-light);
       letter-spacing: 0.24em;
     }
 
-    /* Helper Toolbar (hidden when printing) */
-    .toolbar {
+    .poster {
       width: 100%;
-      max-width: 794px;
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .tool-btn {
-      background-color: var(--navy);
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .tool-btn:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
-
-    /* Brochure Page Sheet */
-    .page-sheet {
-      width: 100%;
-      max-width: 794px;
-      min-height: 1123px;
-      background-color: var(--white);
-      box-shadow: 0 18px 45px rgba(8, 24, 51, 0.16);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      max-width: 720px;
+      background-color: var(--navy-bg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       overflow: hidden;
+      position: relative;
+      z-index: 10;
     }
 
-    /* Top Navy & Gold Header */
-    .doc-header {
-      background-color: var(--navy);
-      padding: 24px 40px 20px;
-      text-align: center;
-      border-bottom: 5px solid var(--gold);
+    .poster-inner {
+      padding: 56px 48px 40px;
     }
 
+    /* Entrance animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Diamond Emblem */
     .logo-wrap {
       display: flex;
       justify-content: center;
-      margin-bottom: 12px;
+      margin-bottom: 24px;
     }
 
     .diamond-emblem {
-      width: 48px;
-      height: 48px;
+      width: 84px;
+      height: 84px;
       transform: rotate(45deg);
-      border: 1.8px solid var(--gold);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       position: relative;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .diamond-emblem:hover {
+      transform: rotate(45deg) scale(1.05);
+      box-shadow: 0 0 22px rgba(204, 165, 102, 0.35);
     }
 
     .diamond-emblem::before {
       content: "";
       position: absolute;
       width: 100%;
-      height: 1.8px;
+      height: 2px;
       background-color: var(--gold);
       top: 50%;
       left: 0;
@@ -176,369 +184,614 @@
       content: "";
       position: absolute;
       height: 100%;
-      width: 1.8px;
+      width: 2px;
       background-color: var(--gold);
       left: 50%;
       top: 0;
       transform: translateX(-50%);
     }
 
+    /* Brand Header */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
     .brand-name {
-      font-size: clamp(1.85rem, 4vw, 2.35rem);
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--gold);
-      line-height: 1.05;
+      line-height: 1.1;
       text-transform: uppercase;
     }
 
     .brand-sub {
-      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: var(--gold);
-      margin-top: 3px;
+      margin-top: 6px;
       text-transform: uppercase;
     }
 
-    .header-subtitle {
-      margin-top: 7px;
+    .brand-tagline-top {
       font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      color: var(--white);
-      text-transform: uppercase;
-    }
-
-    .header-subtitle span {
-      color: var(--gold);
-      margin: 0 6px;
-    }
-
-    /* Main Content Area */
-    .doc-body {
-      flex: 1;
-      padding: 34px 54px 40px;
-    }
-
-    .profile-block {
-      margin-bottom: 24px;
-      padding: 6px 8px;
-      border-radius: 6px;
-      transition: background-color 0.2s ease;
-    }
-
-    .profile-block:hover {
-      background-color: rgba(204, 165, 102, 0.07);
-    }
-
-    .section-heading {
-      display: inline-block;
-      font-size: 1.24rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: 0.03em;
-      padding-bottom: 5px;
-      border-bottom: 3px solid var(--gold);
-      margin-bottom: 12px;
-      text-transform: uppercase;
-    }
-
-    .sub-heading {
-      display: inline-block;
-      font-size: 1.04rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: 0.02em;
-      padding-bottom: 3px;
-      border-bottom: 2px solid var(--gold);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-    }
-
-    .body-copy {
-      font-size: 0.94rem;
-      line-height: 1.54;
-      color: var(--text-dark);
-    }
-
-    /* Dark Navy Differentiator Card */
-    .diff-card {
-      background-color: var(--navy);
-      border-radius: 14px;
-      padding: 24px 28px 34px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
       color: var(--white);
       margin-top: 10px;
-      min-height: 365px;
-      box-shadow: 0 8px 20px rgba(8, 24, 51, 0.14);
-    }
-
-    .diff-heading {
-      display: inline-block;
-      font-size: 1.14rem;
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 0.03em;
-      padding-bottom: 4px;
-      border-bottom: 2.5px solid var(--gold);
-      margin-bottom: 14px;
       text-transform: uppercase;
     }
 
-    .diff-intro {
-      font-size: 0.93rem;
-      line-height: 1.55;
-      color: var(--white);
-      margin-bottom: 18px;
+    .gold-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold) 85%, transparent);
+      border: 0;
+      margin: 26px 0 32px;
     }
 
-    .diff-list {
-      list-style: none;
-      padding-left: 10px;
-    }
-
-    .diff-list li {
-      position: relative;
-      padding: 4px 8px 4px 20px;
-      font-size: 0.93rem;
-      line-height: 1.56;
-      color: var(--white);
-      border-radius: 5px;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .diff-list li::before {
-      content: "•";
-      position: absolute;
-      left: 4px;
-      top: 3px;
-      color: var(--white);
-      font-weight: 900;
-    }
-
-    .diff-list li:hover,
-    .diff-list li.pinned {
-      background-color: rgba(204, 165, 102, 0.16);
-      color: var(--gold-light);
-    }
-
-    /* Bottom Gold Footer */
-    .doc-footer {
-      background-color: var(--gold);
-      color: var(--navy);
+    /* Hero Section */
+    .hero {
       text-align: center;
-      padding: 15px 24px 14px;
+      margin-bottom: 36px;
     }
 
-    .footer-contact {
-      font-size: 0.9rem;
+    .hero-title {
+      font-size: clamp(1.5rem, 3.8vw, 2.15rem);
       font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.4;
+    }
+
+    /* Services Section */
+    .services-heading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .services-heading::before,
+    .services-heading::after {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background-color: var(--gold);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 28px;
+      margin-bottom: 44px;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .service-item:hover {
+      background-color: rgba(204, 165, 102, 0.08);
+      transform: translateX(3px);
+    }
+
+    .check-badge {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: bold;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .service-item:hover .check-badge {
+      background-color: var(--gold);
+      color: var(--navy-bg);
+    }
+
+    .service-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    /* Experience Banner */
+    .experience-banner {
+      background-color: var(--gold);
+      color: var(--navy-bg);
+      text-align: center;
+      padding: 20px 24px;
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      font-weight: 800;
+      line-height: 1.35;
+      width: 100%;
+    }
+
+    /* CTA & Footer */
+    .bottom-section {
+      padding: 36px 48px 44px;
+      text-align: center;
+    }
+
+    .cta-btn {
+      background-color: var(--gold);
+      color: var(--navy-bg);
+      border: none;
+      border-radius: 6px;
+      padding: 13px 34px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      margin-bottom: 24px;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    .contact-line {
+      font-size: 0.92rem;
+      color: var(--white);
+      font-weight: 500;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 6px 10px;
+      gap: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .contact-line a {
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .contact-line a:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    .dot {
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    .footer-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Contact Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 20, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+      color: var(--white);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: var(--white);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
       margin-bottom: 5px;
     }
 
-    .footer-contact a {
-      color: var(--navy);
-      text-decoration: none;
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(204, 165, 102, 0.35);
+      background: var(--navy-bg);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.92rem;
     }
 
-    .footer-contact a:hover {
-      text-decoration: underline;
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
     }
 
-    .footer-meta {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--navy);
+    .submit-btn {
+      width: 100%;
+      background: var(--gold);
+      color: var(--navy-bg);
+      border: none;
+      border-radius: 6px;
+      padding: 11px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    /* Responsive adjustments so arrow never overlaps the brochure sheet */
-    @media (max-width: 1020px) {
+    .submit-btn:hover {
+      background: var(--gold-light);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--gold-light);
+      min-height: 20px;
+    }
+
+    /* Responsive adjustments for smaller viewports so arrows never overlap content */
+    @media (max-width: 960px) {
+      body {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .page-stage {
+        flex-direction: column;
+        gap: 16px;
+      }
+
       .side-nav-arrow {
         position: static;
         transform: none;
         flex-direction: row;
-        align-self: flex-start;
-        padding: 8px 16px;
-        background: var(--navy);
-        color: var(--gold);
-        border: 1px solid var(--gold);
+        padding: 10px 18px;
+        background: rgba(8, 24, 51, 0.85);
+        border: 1px solid var(--border-gold);
         border-radius: 40px;
-        box-shadow: 0 6px 16px rgba(8, 24, 51, 0.2);
-        margin-bottom: 12px;
-      }
-
-      .side-nav-arrow .arrow-label {
-        color: var(--gold);
       }
 
       .side-nav-arrow svg {
-        width: 42px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
+      }
+
+      .mobile-arrow-bar {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 720px;
       }
     }
 
-    @media (max-width: 640px) {
-      .doc-body {
-        padding: 26px 22px 32px;
+    @media (max-width: 600px) {
+      .poster-inner {
+        padding: 40px 24px 28px;
       }
 
-      .doc-header {
-        padding: 20px 18px 16px;
+      .bottom-section {
+        padding: 28px 24px 36px;
       }
 
-      .diff-card {
-        padding: 20px;
-        min-height: auto;
-      }
-    }
-
-    @media print {
-      body {
-        background: none;
-        padding: 0;
-      }
-
-      .toolbar,
-      .side-nav-arrow {
-        display: none !important;
-      }
-
-      .page-sheet {
-        box-shadow: none;
-        max-width: 100%;
-        min-height: 100vh;
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
       }
     }
   </style>
 </head>
 <body>
-  <!-- PREVIOUS PAGE ARTISTIC ARROW ONLY (Replace href="#" with your target page URL) -->
-  <a href="page4.html" class="side-nav-arrow left" aria-label="Previous Page">
+
+  <div class="page-stage">
+    <main class="poster">
+      <div class="poster-inner">
+        <!-- Top Emblem -->
+        <div class="logo-wrap reveal">
+          <div class="diamond-emblem" aria-hidden="true"></div>
+        </div>
+
+        <!-- Brand Title -->
+        <header class="brand-header reveal">
+          <h1 class="brand-name">NALAENTLE</h1>
+          <div class="brand-sub">BUSINESS CONSULTING</div>
+          <div class="brand-tagline-top">BUSINESS CONSULTING &nbsp;|&nbsp; TRAINING</div>
+        </header>
+
+        <hr class="gold-divider reveal" />
+
+        <!-- Hero Headline -->
+        <section class="hero reveal">
+          <h2 class="hero-title">TRANSFORM YOUR BUSINESS</h2>
+          <p class="hero-subtitle">
+            Business Consulting &amp; Professional<br />
+            Training Solutions
+          </p>
+        </section>
+
+        <!-- Services -->
+        <section aria-labelledby="services-title" class="reveal">
+          <h3 id="services-title" class="services-heading">OUR EXPERT SERVICES</h3>
+
+          <div class="services-grid" id="servicesList">
+            <div class="service-item">
+              <span class="check-badge">&#10003;</span>
+              <span class="service-label">Leadership Coaching &amp;<br />Training</span>
+            </div>
+
+            <div class="service-item">
+              <span class="check-badge">&#10003;</span>
+              <span class="service-label">Talent Management<br />Training &amp; Coaching</span>
+            </div>
+
+            <div class="service-item">
+              <span class="check-badge">&#10003;</span>
+              <span class="service-label">Health and Safety Training</span>
+            </div>
+
+            <div class="service-item">
+              <span class="check-badge">&#10003;</span>
+              <span class="service-label">HR Consulting</span>
+            </div>
+
+            <div class="service-item">
+              <span class="check-badge">&#10003;</span>
+              <span class="service-label">AI Training</span>
+            </div>
+
+            <div class="service-item">
+              <span class="check-badge">&#10003;</span>
+              <span class="service-label">Drone Training</span>
+            </div>
+
+            <div class="service-item">
+              <span class="check-badge">&#10003;</span>
+              <span class="service-label">Performance Management<br />Training &amp; Coaching</span>
+            </div>
+
+            <div class="service-item">
+              <span class="check-badge">&#10003;</span>
+              <span class="service-label">Business Strategy<br />Consulting</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Full-Width Experience Banner -->
+      <section class="experience-banner reveal">
+        Founded by leaders with 20+ Years of<br />
+        Business &amp; Executive Experience
+      </section>
+
+      <!-- Bottom CTA & Contact Details -->
+      <footer class="bottom-section reveal">
+        <button type="button" class="cta-btn" id="openContactBtn">Contact Us Today</button>
+
+        <div class="contact-line">
+          <span>Phone <a href="tel:0691291439">069 129 1439</a></span>
+          <span class="dot">&bull;</span>
+          <span><a href="mailto:info@nalaentlesolutions.com">info@nalaentlesolutions.com</a></span>
+          <span class="dot">&bull;</span>
+          <span><a href="https://www.nalaentle.com" target="_blank" rel="noopener noreferrer">www.nalaentle.com</a></span>
+        </div>
+
+        <p class="footer-note">
+          We help businesses grow, innovate, and succeed &nbsp;|&nbsp; Tailored solutions for modern enterprises
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- RIGHT ARTISTIC ARROW (Replace href="#" with your target page URL) -->
+  <a href="page2.html" class="side-nav-arrow right" aria-label="Next Page">
     <svg viewBox="0 0 80 180" fill="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Top & Bottom Ornamental Filigree Lines -->
-      <path d="M58 14 C58 42, 42 54, 42 74" stroke="#a67f42" stroke-width="1.3" stroke-opacity="0.7" />
-      <path d="M58 166 C58 138, 42 126, 42 106" stroke="#a67f42" stroke-width="1.3" stroke-opacity="0.7" />
-      <circle cx="58" cy="12" r="2.6" fill="#a67f42" />
-      <circle cx="58" cy="168" r="2.6" fill="#a67f42" />
+      <path d="M22 14 C22 42, 38 54, 38 74" stroke="#cca566" stroke-width="1.2" stroke-opacity="0.55" />
+      <path d="M22 166 C22 138, 38 126, 38 106" stroke="#cca566" stroke-width="1.2" stroke-opacity="0.55" />
+      <circle cx="22" cy="12" r="2.5" fill="#cca566" />
+      <circle cx="22" cy="168" r="2.5" fill="#cca566" />
 
       <!-- Outer Art-Deco Diamond Frame -->
-      <polygon class="arrow-diamond" points="42,52 68,90 42,128 16,90" stroke="#a67f42" stroke-width="1.6" fill="rgba(8, 24, 51, 0.92)" />
+      <polygon class="arrow-diamond" points="38,52 64,90 38,128 12,90" stroke="#cca566" stroke-width="1.5" fill="rgba(8, 24, 51, 0.85)" />
       <!-- Inner Crosshair Accent matching brand emblem -->
-      <line x1="42" y1="62" x2="42" y2="118" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.5" />
-      <line x1="24" y1="90" x2="60" y2="90" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.5" />
+      <line x1="38" y1="62" x2="38" y2="118" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.4" />
+      <line x1="20" y1="90" x2="56" y2="90" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.4" />
 
       <!-- Double-Layered Artistic Chevron -->
       <g class="arrow-chevron">
-        <polyline points="46,72 28,90 46,108" stroke="#dfb97a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-        <polyline points="53,77 40,90 53,103" stroke="#cca566" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        <polygon points="22,90 27,86 27,94" fill="#dfb97a" />
+        <polyline points="34,72 52,90 34,108" stroke="#dfb97a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <polyline points="27,77 40,90 27,103" stroke="#cca566" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <polygon points="58,90 53,86 53,94" fill="#dfb97a" />
       </g>
     </svg>
-    <span class="arrow-label">Prev</span>
+    <span class="arrow-label">Next</span>
   </a>
 
-  <!-- Helper Toolbar -->
-  <div class="toolbar">
-    <button type="button" class="tool-btn" id="clearHighlightsBtn">Clear Highlights</button>
-    <button type="button" class="tool-btn" id="printPageBtn">Print / Save as PDF</button>
+  <!-- Interactive Inquiry Modal -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Get in Touch with Nalaentle</h3>
+        <button type="button" class="close-btn" id="closeContactBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="inquiryForm">
+        <div class="form-group">
+          <label for="clientName">Your Name</label>
+          <input type="text" id="clientName" name="clientName" required placeholder="Enter your full name" />
+        </div>
+
+        <div class="form-group">
+          <label for="clientEmail">Email or Phone</label>
+          <input type="text" id="clientEmail" name="clientEmail" required placeholder="you@company.com or 069..." />
+        </div>
+
+        <div class="form-group">
+          <label for="serviceSelect">Service of Interest</label>
+          <select id="serviceSelect" name="serviceSelect">
+            <option value="Leadership Coaching & Training">Leadership Coaching &amp; Training</option>
+            <option value="Talent Management Training & Coaching">Talent Management Training &amp; Coaching</option>
+            <option value="Health and Safety Training">Health and Safety Training</option>
+            <option value="HR Consulting">HR Consulting</option>
+            <option value="AI Training">AI Training</option>
+            <option value="Drone Training">Drone Training</option>
+            <option value="Performance Management Training & Coaching">Performance Management Training &amp; Coaching</option>
+            <option value="Business Strategy Consulting">Business Strategy Consulting</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="clientMessage">Message</label>
+          <textarea id="clientMessage" name="clientMessage" rows="3" placeholder="Tell us about your team or business goals..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Send Inquiry</button>
+        <div class="status-msg" id="formStatus"></div>
+      </form>
+    </div>
   </div>
 
-  <!-- Page 2 Sheet -->
-  <article class="page-sheet">
-    <div>
-      <!-- Header -->
-      <header class="doc-header">
-        <div class="logo-wrap">
-          <div class="diamond-emblem" aria-hidden="true"></div>
-        </div>
-        <h1 class="brand-name">NALAENTLE</h1>
-        <div class="brand-sub">BUSINESS CONSULTING</div>
-        <div class="header-subtitle">
-          BUSINESS PROFILE <span>&bull;</span> ABOUT US
-        </div>
-      </header>
-
-      <!-- Main Body -->
-      <main class="doc-body">
-        <!-- About Us -->
-        <section class="profile-block" aria-labelledby="about-heading">
-          <h2 id="about-heading" class="section-heading">ABOUT US</h2>
-          <p class="body-copy">
-            Nalaentle Business Consulting is a South African business consulting and training firm that partners with organisations to build stronger leaders, stronger teams, and stronger results. We offer practical, tailored solutions that work in real businesses &mdash; from strategy and people to performance, compliance and future skills.
-          </p>
-        </section>
-
-        <!-- Our Vision -->
-        <section class="profile-block" aria-labelledby="vision-heading">
-          <h2 id="vision-heading" class="sub-heading">OUR VISION</h2>
-          <p class="body-copy">
-            To be a trusted partner for businesses seeking sustainable growth, transformed leadership, and high-performing teams across Africa.
-          </p>
-        </section>
-
-        <!-- Our Mission -->
-        <section class="profile-block" aria-labelledby="mission-heading">
-          <h2 id="mission-heading" class="sub-heading">OUR MISSION</h2>
-          <p class="body-copy">
-            To transform businesses by developing capable leaders, building engaged teams, strengthening strategy, and delivering training and consulting that produces measurable results.
-          </p>
-        </section>
-
-        <!-- What Makes Us Different -->
-        <section class="diff-card" aria-labelledby="diff-heading">
-          <h2 id="diff-heading" class="diff-heading">WHAT MAKES US DIFFERENT</h2>
-          <p class="diff-intro">
-            What sets Nalaentle apart is lived executive experience. Our founders bring over 20 years of executive leadership and strategy experience, including the transformation of teams and results in complex, high-pressure environments. We have sat in the leadership seat. We have led strategy, driven turnarounds, built culture, managed change, and developed people from frontline to executive level.
-          </p>
-          <ul class="diff-list" id="diffPoints">
-            <li>We understand strategy, not just training: Every intervention is linked to business outcomes.</li>
-            <li>We transform teams, not just teach them: Focus on behaviour, accountability, culture and results.</li>
-            <li>We deliver practical solutions: Built for your business, your people, and your market.</li>
-            <li>We walk with you: From diagnosis to implementation to measurable impact.</li>
-          </ul>
-        </section>
-      </main>
-    </div>
-
-    <!-- Gold Footer -->
-    <footer class="doc-footer">
-      <div class="footer-contact">
-        <span>Phone <a href="tel:0691291439">069 129 1439</a></span>
-        <span>&bull;</span>
-        <span><a href="mailto:info@nalaentlesolutions.com">info@nalaentlesolutions.com</a></span>
-        <span>&bull;</span>
-        <span><a href="https://www.nalaentle.com" target="_blank" rel="noopener noreferrer">www.nalaentle.com</a></span>
-      </div>
-      <div class="footer-meta">
-        Page 2 &nbsp;&bull;&nbsp; We help businesses grow, innovate, and succeed
-      </div>
-    </footer>
-  </article>
-
   <script>
-    // Click any differentiator point inside the dark card to pin/highlight it
-    const diffItems = document.querySelectorAll("#diffPoints li");
-    const clearBtn = document.getElementById("clearHighlightsBtn");
-
-    diffItems.forEach((item) => {
-      item.addEventListener("click", () => {
-        item.classList.toggle("pinned");
+    // Staggered reveal animation on load
+    document.addEventListener("DOMContentLoaded", () => {
+      const elements = document.querySelectorAll(".reveal");
+      elements.forEach((el, index) => {
+        setTimeout(() => {
+          el.classList.add("visible");
+        }, 90 * index);
       });
     });
 
-    clearBtn.addEventListener("click", () => {
-      diffItems.forEach((item) => item.classList.remove("pinned"));
+    // Modal controls
+    const modal = document.getElementById("contactModal");
+    const openBtn = document.getElementById("openContactBtn");
+    const closeBtn = document.getElementById("closeContactBtn");
+    const form = document.getElementById("inquiryForm");
+    const statusMsg = document.getElementById("formStatus");
+    const serviceSelect = document.getElementById("serviceSelect");
+
+    openBtn.addEventListener("click", () => {
+      statusMsg.textContent = "";
+      modal.classList.add("open");
     });
 
-    // Print / Save as PDF
-    document.getElementById("printPageBtn").addEventListener("click", () => {
-      window.print();
+    closeBtn.addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.remove("open");
+      }
+    });
+
+    // Clicking a service item pre-selects it in the contact modal
+    document.querySelectorAll(".service-item").forEach((item) => {
+      item.style.cursor = "pointer";
+      item.addEventListener("click", () => {
+        const cleanText = item.querySelector(".service-label").innerText.replace(/\n/g, " ").trim();
+        for (const option of serviceSelect.options) {
+          if (option.value.toLowerCase() === cleanText.toLowerCase()) {
+            serviceSelect.value = option.value;
+            break;
+          }
+        }
+        statusMsg.textContent = "";
+        modal.classList.add("open");
+      });
+    });
+
+    // Handle form submission by opening a pre-filled email draft
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("clientName").value.trim();
+      const contact = document.getElementById("clientEmail").value.trim();
+      const service = serviceSelect.value;
+      const message = document.getElementById("clientMessage").value.trim();
+
+      const subject = encodeURIComponent(`Inquiry: ${service} - ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nContact: ${contact}\nService: ${service}\n\nMessage:\n${message}`
+      );
+
+      statusMsg.textContent = "Opening your email app with your inquiry details...";
+      window.location.href = `mailto:info@nalaentlesolutions.com?subject=${subject}&body=${body}`;
     });
   </script>
 </body>
