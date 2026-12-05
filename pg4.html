@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NALAENTLE | Business Consulting &amp; Training - page 4</title>
+  <title>NALAENTLE | General Enquiry - Page 4</title>
   <style>
     :root {
       --navy-bg: #081833;
       --navy-card: #0e2449;
+      --navy-input: #061226;
       --gold: #cca566;
       --gold-light: #dfb97a;
       --white: #ffffff;
@@ -29,22 +30,20 @@
       justify-content: center;
       align-items: flex-start;
       min-height: 100vh;
-      padding: 20px;
+      padding: 28px 20px;
       overflow-x: hidden;
     }
 
-    /* Wrapper to house the poster and flanking artistic arrows */
     .page-stage {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 28px;
       width: 100%;
       max-width: 1080px;
       position: relative;
     }
 
-    /* Artistic Side Navigation Arrows */
+    /* Artistic Side Navigation Arrow */
     .side-nav-arrow {
       position: fixed;
       top: 50%;
@@ -64,13 +63,9 @@
       left: max(16px, calc(50vw - 470px));
     }
 
-    .side-nav-arrow.right {
-      right: max(16px, calc(50vw - 470px));
-    }
-
     .side-nav-arrow svg {
-      width: 68px;
-      height: 150px;
+      width: 64px;
+      height: 140px;
       overflow: visible;
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
@@ -96,17 +91,12 @@
       white-space: nowrap;
     }
 
-    /* Hover States */
     .side-nav-arrow:hover {
       filter: drop-shadow(0 0 16px rgba(204, 165, 102, 0.45));
     }
 
     .side-nav-arrow.left:hover .arrow-chevron {
       transform: translateX(-6px);
-    }
-
-    .side-nav-arrow.right:hover .arrow-chevron {
-      transform: translateX(6px);
     }
 
     .side-nav-arrow:hover .arrow-diamond {
@@ -119,126 +109,50 @@
       letter-spacing: 0.24em;
     }
 
-    .poster {
+    /* Main Enquiry Card */
+    .enquiry-card {
       width: 100%;
-      max-width: 720px;
+      max-width: 640px;
       background-color: var(--navy-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       overflow: hidden;
       position: relative;
       z-index: 10;
     }
 
-    .poster-inner {
-      padding: 56px 48px 40px;
+    .enquiry-inner {
+      padding: 44px 44px 36px;
     }
 
-    /* Entrance animations */
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Diamond Emblem */
-    .logo-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 24px;
-    }
-
-    .diamond-emblem {
-      width: 84px;
-      height: 84px;
-      transform: rotate(45deg);
-      border: 2px solid var(--gold);
+    .top-brand-bar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      position: relative;
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid rgba(204, 165, 102, 0.25);
     }
 
-    .diamond-emblem:hover {
-      transform: rotate(45deg) scale(1.05);
-      box-shadow: 0 0 22px rgba(204, 165, 102, 0.35);
-    }
-
-    .diamond-emblem::before {
-      content: "";
-      position: absolute;
-      width: 100%;
-      height: 2px;
-      background-color: var(--gold);
-      top: 50%;
-      left: 0;
-      transform: translateY(-50%);
-    }
-
-    .diamond-emblem::after {
-      content: "";
-      position: absolute;
-      height: 100%;
-      width: 2px;
-      background-color: var(--gold);
-      left: 50%;
-      top: 0;
-      transform: translateX(-50%);
-    }
-
-    /* Brand Header */
-    .brand-header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .brand-name {
-      font-size: clamp(2.1rem, 5vw, 3.1rem);
+    .brand-title {
+      font-size: 1rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--gold);
-      line-height: 1.1;
-      text-transform: uppercase;
-    }
-
-    .brand-sub {
-      font-size: clamp(1rem, 2.5vw, 1.35rem);
-      font-weight: 700;
       letter-spacing: 0.14em;
       color: var(--gold);
-      margin-top: 6px;
       text-transform: uppercase;
     }
 
-    .brand-tagline-top {
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      color: var(--white);
-      margin-top: 10px;
+    .brand-tag {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
       text-transform: uppercase;
     }
 
-    .gold-divider {
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold) 85%, transparent);
-      border: 0;
-      margin: 26px 0 32px;
-    }
-
-    /* Hero Section */
-    .hero {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-
-    .hero-title {
-      font-size: clamp(1.5rem, 3.8vw, 2.15rem);
+    .enquiry-kicker {
+      font-size: clamp(1.35rem, 3.2vw, 1.75rem);
       font-weight: 800;
       letter-spacing: 0.04em;
       color: var(--gold);
@@ -246,267 +160,118 @@
       margin-bottom: 10px;
     }
 
-    .hero-subtitle {
-      font-size: clamp(1.05rem, 2.4vw, 1.3rem);
-      font-weight: 600;
+    .enquiry-heading {
+      font-size: clamp(1.65rem, 4vw, 2.2rem);
+      font-weight: 700;
       color: var(--white);
-      line-height: 1.4;
+      line-height: 1.2;
+      margin-bottom: 10px;
     }
 
-    /* Services Section */
-    .services-heading {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-      text-transform: uppercase;
+    .enquiry-subtext {
+      font-size: 0.98rem;
+      color: var(--muted);
+      line-height: 1.5;
       margin-bottom: 28px;
     }
 
-    .services-heading::before,
-    .services-heading::after {
-      content: "";
-      width: 22px;
-      height: 2px;
-      background-color: var(--gold);
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px 28px;
-      margin-bottom: 44px;
-    }
-
-    .service-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      transition: background-color 0.25s ease, transform 0.25s ease;
-    }
-
-    .service-item:hover {
-      background-color: rgba(204, 165, 102, 0.08);
-      transform: translateX(3px);
-    }
-
-    .check-badge {
-      flex: 0 0 34px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      font-size: 0.9rem;
-      font-weight: bold;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    .service-item:hover .check-badge {
-      background-color: var(--gold);
-      color: var(--navy-bg);
-    }
-
-    .service-label {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.3;
-    }
-
-    /* Experience Banner */
-    .experience-banner {
-      background-color: var(--gold);
-      color: var(--navy-bg);
-      text-align: center;
-      padding: 20px 24px;
-      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
-      font-weight: 800;
-      line-height: 1.35;
-      width: 100%;
-    }
-
-    /* CTA & Footer */
-    .bottom-section {
-      padding: 36px 48px 44px;
-      text-align: center;
-    }
-
-    .cta-btn {
-      background-color: var(--gold);
-      color: var(--navy-bg);
-      border: none;
-      border-radius: 6px;
-      padding: 13px 34px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-      transition: background-color 0.2s ease, transform 0.2s ease;
-      margin-bottom: 24px;
-    }
-
-    .cta-btn:hover {
-      background-color: var(--gold-light);
-      transform: translateY(-2px);
-    }
-
-    .cta-btn:active {
-      transform: translateY(0);
-    }
-
-    .contact-line {
-      font-size: 0.92rem;
-      color: var(--white);
-      font-weight: 500;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 8px 12px;
-      margin-bottom: 12px;
-    }
-
-    .contact-line a {
-      color: var(--white);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .contact-line a:hover {
-      color: var(--gold);
-      border-bottom-color: var(--gold);
-    }
-
-    .dot {
-      color: var(--gold);
-      font-weight: bold;
-    }
-
-    .footer-note {
-      font-size: 0.82rem;
-      color: var(--muted);
-      letter-spacing: 0.02em;
-    }
-
-    /* Contact Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 8, 20, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 1000;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: var(--navy-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 10px;
-      max-width: 440px;
-      width: 100%;
-      padding: 28px;
-      color: var(--white);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .modal-header h3 {
-      color: var(--gold);
-      font-size: 1.2rem;
-    }
-
-    .close-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 1.5rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .close-btn:hover {
-      color: var(--white);
-    }
-
     .form-group {
-      margin-bottom: 14px;
-      text-align: left;
+      margin-bottom: 20px;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 5px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .required-star {
+      color: var(--gold);
+      margin-left: 2px;
     }
 
     .form-group input,
-    .form-group select,
     .form-group textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-radius: 6px;
-      border: 1px solid rgba(204, 165, 102, 0.35);
-      background: var(--navy-bg);
+      border: 1.5px solid rgba(204, 165, 102, 0.35);
+      background-color: var(--navy-input);
       color: var(--white);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.98rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .form-group input:focus,
-    .form-group select:focus,
     .form-group textarea:focus {
       outline: none;
       border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(204, 165, 102, 0.16);
+    }
+
+    .form-group textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.45;
     }
 
     .submit-btn {
       width: 100%;
-      background: var(--gold);
+      background-color: var(--gold);
       color: var(--navy-bg);
       border: none;
       border-radius: 6px;
-      padding: 11px;
-      font-size: 0.95rem;
+      padding: 14px 20px;
+      font-size: 1.02rem;
       font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       cursor: pointer;
+      margin-top: 6px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
     .submit-btn:hover {
-      background: var(--gold-light);
+      background-color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
     }
 
     .status-msg {
-      margin-top: 12px;
-      font-size: 0.88rem;
+      margin-top: 14px;
+      font-size: 0.9rem;
       color: var(--gold-light);
-      min-height: 20px;
+      min-height: 22px;
     }
 
-    /* Responsive adjustments for smaller viewports so arrows never overlap content */
+    .enquiry-footer {
+      background-color: var(--navy-card);
+      border-top: 1px solid rgba(204, 165, 102, 0.25);
+      padding: 18px 28px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 12px;
+    }
+
+    .enquiry-footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .enquiry-footer a:hover {
+      text-decoration: underline;
+    }
+
     @media (max-width: 960px) {
       body {
         flex-direction: column;
@@ -530,23 +295,20 @@
       }
 
       .side-nav-arrow svg {
-        width: 44px;
-        height: 44px;
+        width: 40px;
+        height: 40px;
       }
     }
 
     @media (max-width: 600px) {
-      .poster-inner {
-        padding: 40px 24px 28px;
+      .enquiry-inner {
+        padding: 28px 20px 24px;
       }
 
-      .bottom-section {
-        padding: 28px 24px 36px;
-      }
-
-      .services-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
+      .top-brand-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
       }
     }
   </style>
@@ -556,19 +318,15 @@
   <!-- LEFT PREVIOUS PAGE ARTISTIC ARROW -->
   <a href="pg3.html" class="side-nav-arrow left" aria-label="Previous Page">
     <svg viewBox="0 0 80 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Top & Bottom Ornamental Filigree Lines -->
       <path d="M58 14 C58 42, 42 54, 42 74" stroke="#cca566" stroke-width="1.2" stroke-opacity="0.55" />
       <path d="M58 166 C58 138, 42 126, 42 106" stroke="#cca566" stroke-width="1.2" stroke-opacity="0.55" />
       <circle cx="58" cy="12" r="2.5" fill="#cca566" />
       <circle cx="58" cy="168" r="2.5" fill="#cca566" />
 
-      <!-- Outer Art-Deco Diamond Frame -->
       <polygon class="arrow-diamond" points="42,52 68,90 42,128 16,90" stroke="#cca566" stroke-width="1.5" fill="rgba(8, 24, 51, 0.85)" />
-      <!-- Inner Crosshair Accent matching brand emblem -->
       <line x1="42" y1="62" x2="42" y2="118" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.4" />
       <line x1="24" y1="90" x2="60" y2="90" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.4" />
 
-      <!-- Double-Layered Artistic Chevron -->
       <g class="arrow-chevron">
         <polyline points="46,72 28,90 46,108" stroke="#dfb97a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
         <polyline points="53,77 40,90 53,103" stroke="#cca566" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -579,212 +337,80 @@
   </a>
 
   <div class="page-stage">
-    <main class="poster">
-      <div class="poster-inner">
-        <!-- Top Emblem -->
-        <div class="logo-wrap reveal">
-          <div class="diamond-emblem" aria-hidden="true"></div>
+    <main class="enquiry-card">
+      <div class="enquiry-inner">
+        <div class="top-brand-bar">
+          <span class="brand-title">NALAENTLE</span>
+          <span class="brand-tag">Business Consulting &amp; Training</span>
         </div>
 
-        <!-- Brand Title -->
-        <header class="brand-header reveal">
-          <h1 class="brand-name">NALAENTLE</h1>
-          <div class="brand-sub">BUSINESS CONSULTING</div>
-          <div class="brand-tagline-top">BUSINESS CONSULTING &nbsp;|&nbsp; TRAINING</div>
-        </header>
+        <p class="enquiry-kicker">GENERAL ENQUIRY</p>
+        <h1 class="enquiry-heading">How can we help you?</h1>
+        <p class="enquiry-subtext">
+          The more info you provide us with, the faster we can help.
+        </p>
 
-        <hr class="gold-divider reveal" />
-
-        <!-- Hero Headline -->
-        <section class="hero reveal">
-          <h2 class="hero-title">TRANSFORM YOUR BUSINESS</h2>
-          <p class="hero-subtitle">
-            Business Consulting &amp; Professional<br />
-            Training Solutions
-          </p>
-        </section>
-
-        <!-- Services -->
-        <section aria-labelledby="services-title" class="reveal">
-          <h3 id="services-title" class="services-heading">OUR EXPERT SERVICES</h3>
-
-          <div class="services-grid" id="servicesList">
-            <div class="service-item">
-              <span class="check-badge">&#10003;</span>
-              <span class="service-label">Leadership Coaching &amp;<br />Training</span>
-            </div>
-
-            <div class="service-item">
-              <span class="check-badge">&#10003;</span>
-              <span class="service-label">Talent Management<br />Training &amp; Coaching</span>
-            </div>
-
-            <div class="service-item">
-              <span class="check-badge">&#10003;</span>
-              <span class="service-label">Health and Safety Training</span>
-            </div>
-
-            <div class="service-item">
-              <span class="check-badge">&#10003;</span>
-              <span class="service-label">HR Consulting</span>
-            </div>
-
-            <div class="service-item">
-              <span class="check-badge">&#10003;</span>
-              <span class="service-label">AI Training</span>
-            </div>
-
-            <div class="service-item">
-              <span class="check-badge">&#10003;</span>
-              <span class="service-label">Drone Training</span>
-            </div>
-
-            <div class="service-item">
-              <span class="check-badge">&#10003;</span>
-              <span class="service-label">Performance Management<br />Training &amp; Coaching</span>
-            </div>
-
-            <div class="service-item">
-              <span class="check-badge">&#10003;</span>
-              <span class="service-label">Business Strategy<br />Consulting</span>
-            </div>
+        <form id="enquiryForm">
+          <div class="form-group">
+            <label for="firstName">Name <span class="required-star">*</span></label>
+            <input type="text" id="firstName" name="firstName" required autocomplete="given-name" />
           </div>
-        </section>
+
+          <div class="form-group">
+            <label for="surname">Surname <span class="required-star">*</span></label>
+            <input type="text" id="surname" name="surname" required autocomplete="family-name" />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email <span class="required-star">*</span></label>
+            <input type="email" id="email" name="email" required autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="contactNumber">Contact Number <span class="required-star">*</span></label>
+            <input type="tel" id="contactNumber" name="contactNumber" required autocomplete="tel" />
+          </div>
+
+          <div class="form-group">
+            <label for="query">Query / Question <span class="required-star">*</span></label>
+            <textarea id="query" name="query" required placeholder="Type your query or question here..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Submit Enquiry</button>
+          <div class="status-msg" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
       </div>
 
-      <!-- Full-Width Experience Banner -->
-      <section class="experience-banner reveal">
-        Founded by leaders with 20+ Years of<br />
-        Business &amp; Executive Experience
-      </section>
-
-      <!-- Bottom CTA & Contact Details -->
-      <footer class="bottom-section reveal">
-        <button type="button" class="cta-btn" id="openContactBtn">Contact Us Today</button>
-
-        <div class="contact-line">
-          <span>Phone <a href="tel:0691291439">069 129 1439</a></span>
-          <span class="dot">&bull;</span>
-          <span><a href="mailto:info@nalaentlesolutions.com">info@nalaentlesolutions.com</a></span>
-          <span class="dot">&bull;</span>
-          <span><a href="https://www.nalaentle.com" target="_blank" rel="noopener noreferrer">www.nalaentle.com</a></span>
-        </div>
-
-        <p class="footer-note">
-          We help businesses grow, innovate, and succeed &nbsp;|&nbsp; Tailored solutions for modern enterprises
-        </p>
+      <footer class="enquiry-footer">
+        <a href="tel:0691291439">069 129 1439</a>
+        <span>&bull;</span>
+        <a href="mailto:info@nalaentlesolutions.com">info@nalaentlesolutions.com</a>
+        <span>&bull;</span>
+        <a href="https://www.nalaentle.com" target="_blank" rel="noopener noreferrer">www.nalaentle.com</a>
       </footer>
     </main>
   </div>
 
-  <!-- Interactive Inquiry Modal -->
-  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="modalTitle">Get in Touch with Nalaentle</h3>
-        <button type="button" class="close-btn" id="closeContactBtn" aria-label="Close modal">&times;</button>
-      </div>
-
-      <form id="inquiryForm">
-        <div class="form-group">
-          <label for="clientName">Your Name</label>
-          <input type="text" id="clientName" name="clientName" required placeholder="Enter your full name" />
-        </div>
-
-        <div class="form-group">
-          <label for="clientEmail">Email or Phone</label>
-          <input type="text" id="clientEmail" name="clientEmail" required placeholder="you@company.com or 069..." />
-        </div>
-
-        <div class="form-group">
-          <label for="serviceSelect">Service of Interest</label>
-          <select id="serviceSelect" name="serviceSelect">
-            <option value="Leadership Coaching & Training">Leadership Coaching &amp; Training</option>
-            <option value="Talent Management Training & Coaching">Talent Management Training &amp; Coaching</option>
-            <option value="Health and Safety Training">Health and Safety Training</option>
-            <option value="HR Consulting">HR Consulting</option>
-            <option value="AI Training">AI Training</option>
-            <option value="Drone Training">Drone Training</option>
-            <option value="Performance Management Training & Coaching">Performance Management Training &amp; Coaching</option>
-            <option value="Business Strategy Consulting">Business Strategy Consulting</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="clientMessage">Message</label>
-          <textarea id="clientMessage" name="clientMessage" rows="3" placeholder="Tell us about your team or business goals..."></textarea>
-        </div>
-
-        <button type="submit" class="submit-btn">Send Inquiry</button>
-        <div class="status-msg" id="formStatus"></div>
-      </form>
-    </div>
-  </div>
-
   <script>
-    // Staggered reveal animation on load
-    document.addEventListener("DOMContentLoaded", () => {
-      const elements = document.querySelectorAll(".reveal");
-      elements.forEach((el, index) => {
-        setTimeout(() => {
-          el.classList.add("visible");
-        }, 90 * index);
-      });
-    });
-
-    // Modal controls
-    const modal = document.getElementById("contactModal");
-    const openBtn = document.getElementById("openContactBtn");
-    const closeBtn = document.getElementById("closeContactBtn");
-    const form = document.getElementById("inquiryForm");
+    const enquiryForm = document.getElementById("enquiryForm");
     const statusMsg = document.getElementById("formStatus");
-    const serviceSelect = document.getElementById("serviceSelect");
 
-    openBtn.addEventListener("click", () => {
-      statusMsg.textContent = "";
-      modal.classList.add("open");
-    });
-
-    closeBtn.addEventListener("click", () => {
-      modal.classList.remove("open");
-    });
-
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) {
-        modal.classList.remove("open");
-      }
-    });
-
-    // Clicking a service item pre-selects it in the contact modal
-    document.querySelectorAll(".service-item").forEach((item) => {
-      item.style.cursor = "pointer";
-      item.addEventListener("click", () => {
-        const cleanText = item.querySelector(".service-label").innerText.replace(/\n/g, " ").trim();
-        for (const option of serviceSelect.options) {
-          if (option.value.toLowerCase() === cleanText.toLowerCase()) {
-            serviceSelect.value = option.value;
-            break;
-          }
-        }
-        statusMsg.textContent = "";
-        modal.classList.add("open");
-      });
-    });
-
-    // Handle form submission by opening a pre-filled email draft
-    form.addEventListener("submit", (e) => {
+    enquiryForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("clientName").value.trim();
-      const contact = document.getElementById("clientEmail").value.trim();
-      const service = serviceSelect.value;
-      const message = document.getElementById("clientMessage").value.trim();
 
-      const subject = encodeURIComponent(`Inquiry: ${service} - ${name}`);
+      const name = document.getElementById("firstName").value.trim();
+      const surname = document.getElementById("surname").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const contactNumber = document.getElementById("contactNumber").value.trim();
+      const query = document.getElementById("query").value.trim();
+
+      const fullName = `${name} ${surname}`.trim();
+      const subject = encodeURIComponent(`General Enquiry - ${fullName}`);
       const body = encodeURIComponent(
-        `Name: ${name}\nContact: ${contact}\nService: ${service}\n\nMessage:\n${message}`
+        `Name: ${name}\nSurname: ${surname}\nEmail: ${email}\nContact Number: ${contactNumber}\n\nQuery / Question:\n${query}`
       );
 
-      statusMsg.textContent = "Opening your email app with your inquiry details...";
+      statusMsg.textContent = "Opening your email client with your enquiry...";
       window.location.href = `mailto:info@nalaentlesolutions.com?subject=${subject}&body=${body}`;
     });
   </script>
