@@ -522,6 +522,7 @@
         position: static;
         transform: none;
         flex-direction: row;
+        align-self: flex-start;
         padding: 10px 18px;
         background: rgba(8, 24, 51, 0.85);
         border: 1px solid var(--border-gold);
@@ -531,13 +532,6 @@
       .side-nav-arrow svg {
         width: 44px;
         height: 44px;
-      }
-
-      .mobile-arrow-bar {
-        display: flex;
-        justify-content: space-between;
-        width: 100%;
-        max-width: 720px;
       }
     }
 
@@ -558,6 +552,31 @@
   </style>
 </head>
 <body>
+
+  <!-- LEFT PREVIOUS PAGE ARTISTIC ARROW -->
+  <a href="pg3.html" class="side-nav-arrow left" aria-label="Previous Page">
+    <svg viewBox="0 0 80 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top & Bottom Ornamental Filigree Lines -->
+      <path d="M58 14 C58 42, 42 54, 42 74" stroke="#cca566" stroke-width="1.2" stroke-opacity="0.55" />
+      <path d="M58 166 C58 138, 42 126, 42 106" stroke="#cca566" stroke-width="1.2" stroke-opacity="0.55" />
+      <circle cx="58" cy="12" r="2.5" fill="#cca566" />
+      <circle cx="58" cy="168" r="2.5" fill="#cca566" />
+
+      <!-- Outer Art-Deco Diamond Frame -->
+      <polygon class="arrow-diamond" points="42,52 68,90 42,128 16,90" stroke="#cca566" stroke-width="1.5" fill="rgba(8, 24, 51, 0.85)" />
+      <!-- Inner Crosshair Accent matching brand emblem -->
+      <line x1="42" y1="62" x2="42" y2="118" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.4" />
+      <line x1="24" y1="90" x2="60" y2="90" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.4" />
+
+      <!-- Double-Layered Artistic Chevron -->
+      <g class="arrow-chevron">
+        <polyline points="46,72 28,90 46,108" stroke="#dfb97a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <polyline points="53,77 40,90 53,103" stroke="#cca566" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <polygon points="22,90 27,86 27,94" fill="#dfb97a" />
+      </g>
+    </svg>
+    <span class="arrow-label">Prev</span>
+  </a>
 
   <div class="page-stage">
     <main class="poster">
@@ -657,31 +676,6 @@
       </footer>
     </main>
   </div>
-
-  <!-- RIGHT ARTISTIC ARROW (Replace href="#" with your target page URL) -->
-  <a href="page2.html" class="side-nav-arrow right" aria-label="Next Page">
-    <svg viewBox="0 0 80 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Top & Bottom Ornamental Filigree Lines -->
-      <path d="M22 14 C22 42, 38 54, 38 74" stroke="#cca566" stroke-width="1.2" stroke-opacity="0.55" />
-      <path d="M22 166 C22 138, 38 126, 38 106" stroke="#cca566" stroke-width="1.2" stroke-opacity="0.55" />
-      <circle cx="22" cy="12" r="2.5" fill="#cca566" />
-      <circle cx="22" cy="168" r="2.5" fill="#cca566" />
-
-      <!-- Outer Art-Deco Diamond Frame -->
-      <polygon class="arrow-diamond" points="38,52 64,90 38,128 12,90" stroke="#cca566" stroke-width="1.5" fill="rgba(8, 24, 51, 0.85)" />
-      <!-- Inner Crosshair Accent matching brand emblem -->
-      <line x1="38" y1="62" x2="38" y2="118" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.4" />
-      <line x1="20" y1="90" x2="56" y2="90" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.4" />
-
-      <!-- Double-Layered Artistic Chevron -->
-      <g class="arrow-chevron">
-        <polyline points="34,72 52,90 34,108" stroke="#dfb97a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-        <polyline points="27,77 40,90 27,103" stroke="#cca566" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        <polygon points="58,90 53,86 53,94" fill="#dfb97a" />
-      </g>
-    </svg>
-    <span class="arrow-label">Next</span>
-  </a>
 
   <!-- Interactive Inquiry Modal -->
   <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
