@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NALAENTLE | Business Consulting &amp; Training</title>
+  <style>
+    :root {
+      --navy-bg: #081833;
+      --navy-deep: #051024;
+      --navy-card: #0e2449;
+      --gold-dark: #b58944;
+      --gold-mid: #d7b26d;
+      --gold-light: #ecd198;
+      --white: #ffffff;
+      --muted: #cfd8e6;
+      --border-gold: rgba(215, 178, 109, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #030b18;
+      color: var(--white);
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .page-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      width: 100%;
+      max-width: 1080px;
+      position: relative;
+    }
+
+    /* Artistic Side Navigation Arrows */
+    .side-nav-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold-mid);
+      padding: 16px 10px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    .side-nav-arrow.left {
+      left: max(16px, calc(50vw - 470px));
+    }
+
+    .side-nav-arrow.right {
+      right: max(16px, calc(50vw - 470px));
+    }
+
+    .side-nav-arrow svg {
+      width: 68px;
+      height: 150px;
+      overflow: visible;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    .side-nav-arrow .arrow-diamond {
+      transform-origin: center;
+      transition: transform 0.45s ease, fill 0.35s ease;
+    }
+
+    .side-nav-arrow .arrow-chevron {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .side-nav-arrow .arrow-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      opacity: 0.88;
+      transition: opacity 0.3s ease, letter-spacing 0.3s ease, color 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .side-nav-arrow:hover {
+      filter: drop-shadow(0 0 16px rgba(215, 178, 109, 0.45));
+    }
+
+    .side-nav-arrow.left:hover .arrow-chevron {
+      transform: translateX(-6px);
+    }
+
+    .side-nav-arrow.right:hover .arrow-chevron {
+      transform: translateX(6px);
+    }
+
+    .side-nav-arrow:hover .arrow-diamond {
+      fill: rgba(215, 178, 109, 0.22);
+    }
+
+    .side-nav-arrow:hover .arrow-label {
+      opacity: 1;
+      color: var(--gold-light);
+      letter-spacing: 0.24em;
+    }
+
+    .poster {
+      width: 100%;
+      max-width: 720px;
+      background: radial-gradient(circle at 50% 25%, #0d2347 0%, var(--navy-bg) 55%, var(--navy-deep) 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Decorative Gold Geometric Wireframes */
+    .wireframe-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.7;
+    }
+
+    .poster-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .poster-inner {
+      padding: 46px 48px 38px;
+    }
+
+    /* Entrance Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Faceted Polyhedron Emblem */
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .poly-logo {
+      width: 104px;
+      height: 104px;
+      transition: transform 0.45s ease;
+    }
+
+    .poly-logo:hover {
+      transform: scale(1.06);
+    }
+
+    /* Brand Header */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.3rem, 5.5vw, 3.45rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 55%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.05rem, 2.6vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-mid);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .brand-tagline-top {
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.19em;
+      color: var(--gold-light);
+      margin-top: 12px;
+      text-transform: uppercase;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      margin: 26px 0 34px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 4.3vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 60%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2.6vw, 1.42rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.35;
+    }
+
+    /* Services Heading */
+    .services-heading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .services-heading::before,
+    .services-heading::after {
+      content: "";
+      width: 28px;
+      height: 1.5px;
+      background-color: var(--gold-mid);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 26px;
+      margin-bottom: 34px;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .service-item:hover {
+      background-color: rgba(215, 178, 109, 0.1);
+      transform: translateX(3px);
+    }
+
+    .check-badge {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      font-weight: 800;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .service-item:hover .check-badge {
+      background-color: var(--gold-mid);
+      color: var(--navy-bg);
+    }
+
+    .service-label {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    /* Metallic Gold Experience Banner */
+    .experience-banner {
+      background: linear-gradient(90deg, #b88b43 0%, #e7c98a 32%, #cfa55b 68%, #b3863e 100%);
+      color: var(--navy-bg);
+      text-align: center;
+      padding: 20px 24px;
+      font-size: clamp(1.08rem, 2.7vw, 1.42rem);
+      font-weight: 800;
+      line-height: 1.32;
+      width: 100%;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Bottom CTA & Footer */
+    .bottom-section {
+      padding: 32px 48px 36px;
+      text-align: center;
+    }
+
+    .cta-btn {
+      background: linear-gradient(180deg, #e7c98a 0%, #cca258 100%);
+      color: var(--navy-bg);
+      border: none;
+      border-radius: 8px;
+      padding: 13px 40px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      transition: filter 0.2s ease, transform 0.2s ease;
+      margin-bottom: 22px;
+    }
+
+    .cta-btn:hover {
+      filter: brightness(1.07);
+      transform: translateY(-2px);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    .contact-line {
+      font-size: 0.9rem;
+      color: var(--white);
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px 10px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .contact-line a {
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .contact-line a:hover {
+      color: var(--gold-light);
+    }
+
+    .dot {
+      color: var(--gold-light);
+      font-weight: bold;
+    }
+
+    .footer-note {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      letter-spacing: 0.015em;
+    }
+
+    /* Contact Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 20, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+      color: var(--white);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      color: var(--gold-light);
+      font-size: 1.2rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: var(--white);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(215, 178, 109, 0.35);
+      background: var(--navy-bg);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold-light);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #e7c98a 0%, #cca258 100%);
+      color: var(--navy-bg);
+      border: none;
+      border-radius: 6px;
+      padding: 11px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--gold-light);
+      min-height: 20px;
+    }
+
+    /* Responsive adjustments for smaller viewports so arrows never overlap content */
+    @media (max-width: 960px) {
+      body {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .page-stage {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .side-nav-arrow {
+        position: static;
+        transform: none;
+        flex-direction: row;
+        padding: 10px 18px;
+        background: rgba(8, 24, 51, 0.85);
+        border: 1px solid var(--border-gold);
+        border-radius: 40px;
+      }
+
+      .side-nav-arrow svg {
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .poster-inner {
+        padding: 36px 22px 28px;
+      }
+
+      .bottom-section {
+        padding: 26px 22px 32px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LEFT ARTISTIC ARROW (Replace href="#" with your target page URL) -->
+  <a href="#previous-page" class="side-nav-arrow left" aria-label="Previous Page">
+    <svg viewBox="0 0 80 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="arrowGoldLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ecd198" />
+          <stop offset="50%" stop-color="#d7b26d" />
+          <stop offset="100%" stop-color="#b58944" />
+        </linearGradient>
+      </defs>
+      <!-- Top & Bottom Ornamental Filigree Lines -->
+      <path d="M58 14 C58 42, 42 54, 42 74" stroke="url(#arrowGoldLeft)" stroke-width="1.2" stroke-opacity="0.6" />
+      <path d="M58 166 C58 138, 42 126, 42 106" stroke="url(#arrowGoldLeft)" stroke-width="1.2" stroke-opacity="0.6" />
+      <circle cx="58" cy="12" r="2.5" fill="#d7b26d" />
+      <circle cx="58" cy="168" r="2.5" fill="#d7b26d" />
+
+      <!-- Outer Faceted Diamond Frame -->
+      <polygon class="arrow-diamond" points="42,52 68,90 42,128 16,90" stroke="url(#arrowGoldLeft)" stroke-width="1.5" fill="rgba(8, 24, 51, 0.85)" />
+      <!-- Inner Crosshair Accent matching polyhedron emblem -->
+      <line x1="42" y1="62" x2="42" y2="118" stroke="#d7b26d" stroke-width="0.9" stroke-opacity="0.45" />
+      <line x1="24" y1="90" x2="60" y2="90" stroke="#d7b26d" stroke-width="0.9" stroke-opacity="0.45" />
+
+      <!-- Double-Layered Artistic Chevron -->
+      <g class="arrow-chevron">
+        <polyline points="46,72 28,90 46,108" stroke="#ecd198" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <polyline points="53,77 40,90 53,103" stroke="#d7b26d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <polygon points="22,90 27,86 27,94" fill="#ecd198" />
+      </g>
+    </svg>
+    <span class="arrow-label">Prev</span>
+  </a>
+
+  <div class="page-stage">
+    <main class="poster">
+      <!-- Decorative Geometric Mesh Lines (Top-Left, Right Edge, Bottom Corners) -->
+      <svg class="wireframe-bg" viewBox="0 0 720 1280" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke="#d7b26d" stroke-width="1.1" fill="none" opacity="0.55">
+          <!-- Top Left Mesh -->
+          <polygon points="0,0 130,0 75,85" />
+          <polygon points="130,0 235,0 175,95 75,85" />
+          <polygon points="0,0 75,85 0,145" />
+          <polygon points="75,85 175,95 115,175 0,145" />
+          <polygon points="0,145 115,175 25,215" />
+          <line x1="75" y1="85" x2="235" y2="0" />
+          <line x1="175" y1="95" x2="265" y2="65" />
+
+          <!-- Right Side Geometric Facets -->
+          <polygon points="720,410 640,460 660,550 720,520" />
+          <polygon points="640,460 580,530 660,550" />
+          <polygon points="660,550 580,530 620,630 720,610" />
+          <polygon points="620,630 720,610 685,715 595,695" />
+          <line x1="640" y1="460" x2="720" y2="520" />
+          <line x1="580" y1="530" x2="720" y2="610" />
+          <line x1="660" y1="550" x2="685" y2="715" />
+
+          <!-- Bottom Left Mesh -->
+          <polygon points="0,780 95,825 45,910 0,885" />
+          <polygon points="0,885 45,910 135,950 0,980" />
+          <polygon points="45,910 95,825 165,890 135,950" />
+          <line x1="0" y1="780" x2="45" y2="910" />
+          <line x1="95" y1="825" x2="135" y2="950" />
+
+          <!-- Bottom Right Mesh -->
+          <polygon points="720,840 605,875 645,955 720,940" />
+          <polygon points="605,875 515,935 585,980 645,955" />
+          <polygon points="515,935 455,980 585,980" />
+          <line x1="720" y1="840" x2="645" y2="955" />
+          <line x1="605" y1="875" x2="585" y2="980" />
+        </g>
+      </svg>
+
+      <div class="poster-content">
+        <div class="poster-inner">
+          <!-- Geometric Polyhedron Diamond Emblem -->
+          <div class="logo-wrap reveal">
+            <svg class="poly-logo" viewBox="0 0 120 120" aria-label="Nalaentle Emblem">
+              <defs>
+                <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ecd198" />
+                  <stop offset="50%" stop-color="#d7b26d" />
+                  <stop offset="100%" stop-color="#b58944" />
+                </linearGradient>
+              </defs>
+              <g stroke="url(#goldStroke)" stroke-width="2.1" fill="none" stroke-linejoin="round">
+                <!-- Outer Octagonal/Diamond Frame -->
+                <polygon points="60,8 98,30 112,60 98,90 60,112 22,90 8,60 22,30" />
+                <!-- Inner Diamond -->
+                <polygon points="60,8 112,60 60,112 8,60" />
+                <!-- Cross Axes -->
+                <line x1="60" y1="8" x2="60" y2="112" />
+                <line x1="8" y1="60" x2="112" y2="60" />
+                <!-- Facet Diagonals -->
+                <line x1="22" y1="30" x2="98" y2="90" />
+                <line x1="98" y1="30" x2="22" y2="90" />
+                <line x1="22" y1="30" x2="60" y2="60" />
+                <line x1="98" y1="30" x2="60" y2="60" />
+                <polygon points="60,26 94,60 60,94 26,60" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Expert Services -->
+          <section aria-labelledby="services-title" class="reveal">
+            <h3 id="services-title" class="services-heading">OUR EXPERT SERVICES</h3>
+
+            <div class="services-grid">
+              <div class="service-item">
+                <span class="check-badge">&#10003;</span>
+                <span class="service-label">Leadership Coaching &amp;<br />Training</span>
+              </div>
+
+              <div class="service-item">
+                <span class="check-badge">&#10003;</span>
+                <span class="service-label">Talent Management<br />Training</span>
+              </div>
+
+              <div class="service-item">
+                <span class="check-badge">&#10003;</span>
+                <span class="service-label">Health and Safety Training</span>
+              </div>
+
+              <div class="service-item">
+                <span class="check-badge">&#10003;</span>
+                <span class="service-label">HR Consulting</span>
+              </div>
+
+              <div class="service-item">
+                <span class="check-badge">&#10003;</span>
+                <span class="service-label">AI Training</span>
+              </div>
+
+              <div class="service-item">
+                <span class="check-badge">&#10003;</span>
+                <span class="service-label">Drone Training</span>
+              </div>
+
+              <div class="service-item">
+                <span class="check-badge">&#10003;</span>
+                <span class="service-label">Performance Management<br />Training</span>
+              </div>
+
+              <div class="service-item">
+                <span class="check-badge">&#10003;</span>
+                <span class="service-label">Business Strategy<br />Consulting</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Full-Width Metallic Gold Experience Banner -->
+        <section class="experience-banner reveal">
+          Founded by leaders with 20+ Years of<br />
+          Business &amp; Executive Experience
+        </section>
+
+        <!-- Bottom CTA & Contact Footer -->
+        <footer class="bottom-section reveal">
+          <button type="button" class="cta-btn" id="openContactBtn">Contact Us Today</button>
+
+          <div class="contact-line">
+            <span>Phone <a href="tel:0767347880">076 734 7880</a></span>
+            <span class="dot">&bull;</span>
+            <span>Email <a href="mailto:info@nalaentle.com">info@nalaentle.com</a></span>
+            <span class="dot">&bull;</span>
+            <span>Website <a href="https://www.nalaentle.com" target="_blank" rel="noopener noreferrer">www.nalaentle.com</a></span>
+          </div>
+
+          <p class="footer-note">
+            We help businesses grow, innovate, and succeed &nbsp;|&nbsp; Tailored solutions for modern enterprises
+          </p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- RIGHT ARTISTIC ARROW (Replace href="#" with your target page URL) -->
+  <a href="#next-page" class="side-nav-arrow right" aria-label="Next Page">
+    <svg viewBox="0 0 80 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="arrowGoldRight" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ecd198" />
+          <stop offset="50%" stop-color="#d7b26d" />
+          <stop offset="100%" stop-color="#b58944" />
+        </linearGradient>
+      </defs>
+      <!-- Top & Bottom Ornamental Filigree Lines -->
+      <path d="M22 14 C22 42, 38 54, 38 74" stroke="url(#arrowGoldRight)" stroke-width="1.2" stroke-opacity="0.6" />
+      <path d="M22 166 C22 138, 38 126, 38 106" stroke="url(#arrowGoldRight)" stroke-width="1.2" stroke-opacity="0.6" />
+      <circle cx="22" cy="12" r="2.5" fill="#d7b26d" />
+      <circle cx="22" cy="168" r="2.5" fill="#d7b26d" />
+
+      <!-- Outer Faceted Diamond Frame -->
+      <polygon class="arrow-diamond" points="38,52 64,90 38,128 12,90" stroke="url(#arrowGoldRight)" stroke-width="1.5" fill="rgba(8, 24, 51, 0.85)" />
+      <!-- Inner Crosshair Accent matching polyhedron emblem -->
+      <line x1="38" y1="62" x2="38" y2="118" stroke="#d7b26d" stroke-width="0.9" stroke-opacity="0.45" />
+      <line x1="20" y1="90" x2="56" y2="90" stroke="#d7b26d" stroke-width="0.9" stroke-opacity="0.45" />
+
+      <!-- Double-Layered Artistic Chevron -->
+      <g class="arrow-chevron">
+        <polyline points="34,72 52,90 34,108" stroke="#ecd198" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <polyline points="27,77 40,90 27,103" stroke="#d7b26d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <polygon points="58,90 53,86 53,94" fill="#ecd198" />
+      </g>
+    </svg>
+    <span class="arrow-label">Next</span>
+  </a>
+
+  <!-- Interactive Inquiry Modal -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Get in Touch with Nalaentle</h3>
+        <button type="button" class="close-btn" id="closeContactBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="inquiryForm">
+        <div class="form-group">
+          <label for="clientName">Your Name</label>
+          <input type="text" id="clientName" name="clientName" required placeholder="Enter your full name" />
+        </div>
+
+        <div class="form-group">
+          <label for="clientEmail">Email or Phone</label>
+          <input type="text" id="clientEmail" name="clientEmail" required placeholder="you@company.com or 076..." />
+        </div>
+
+        <div class="form-group">
+          <label for="serviceSelect">Service of Interest</label>
+          <select id="serviceSelect" name="serviceSelect">
+            <option value="Leadership Coaching & Training">Leadership Coaching &amp; Training</option>
+            <option value="Talent Management Training">Talent Management Training</option>
+            <option value="Health and Safety Training">Health and Safety Training</option>
+            <option value="HR Consulting">HR Consulting</option>
+            <option value="AI Training">AI Training</option>
+            <option value="Drone Training">Drone Training</option>
+            <option value="Performance Management Training">Performance Management Training</option>
+            <option value="Business Strategy Consulting">Business Strategy Consulting</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="clientMessage">Message</label>
+          <textarea id="clientMessage" name="clientMessage" rows="3" placeholder="Tell us about your team or business goals..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Send Inquiry</button>
+        <div class="status-msg" id="formStatus"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Staggered reveal animation on load
+    document.addEventListener("DOMContentLoaded", () => {
+      const elements = document.querySelectorAll(".reveal");
+      elements.forEach((el, index) => {
+        setTimeout(() => {
+          el.classList.add("visible");
+        }, 90 * index);
+      });
+    });
+
+    // Modal controls
+    const modal = document.getElementById("contactModal");
+    const openBtn = document.getElementById("openContactBtn");
+    const closeBtn = document.getElementById("closeContactBtn");
+    const form = document.getElementById("inquiryForm");
+    const statusMsg = document.getElementById("formStatus");
+    const serviceSelect = document.getElementById("serviceSelect");
+
+    openBtn.addEventListener("click", () => {
+      statusMsg.textContent = "";
+      modal.classList.add("open");
+    });
+
+    closeBtn.addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.remove("open");
+      }
+    });
+
+    // Clicking any service item opens the inquiry modal with that service selected
+    document.querySelectorAll(".service-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        const cleanText = item.querySelector(".service-label").innerText.replace(/\n/g, " ").trim();
+        for (const option of serviceSelect.options) {
+          if (option.value.toLowerCase() === cleanText.toLowerCase()) {
+            serviceSelect.value = option.value;
+            break;
+          }
+        }
+        statusMsg.textContent = "";
+        modal.classList.add("open");
+      });
+    });
+
+    // Open pre-filled email draft on submit
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("clientName").value.trim();
+      const contact = document.getElementById("clientEmail").value.trim();
+      const service = serviceSelect.value;
+      const message = document.getElementById("clientMessage").value.trim();
+
+      const subject = encodeURIComponent(`Inquiry: ${service} - ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nContact: ${contact}\nService: ${service}\n\nMessage:\n${message}`
+      );
+
+      statusMsg.textContent = "Opening your email app with your inquiry details...";
+      window.location.href = `mailto:info@nalaentle.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
