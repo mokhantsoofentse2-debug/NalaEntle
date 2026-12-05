@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NALAENTLE | Services (1 of 2) - Page 3</title>
+  <style>
+    :root {
+      --navy: #081833;
+      --gold: #cca566;
+      --gold-dark: #a67f42;
+      --gold-light: #dfb97a;
+      --white: #ffffff;
+      --text-dark: #141b29;
+      --text-muted: #2d3748;
+      --line-gray: #e2e8f0;
+      --bg-outer: #e9edf3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      color: var(--text-dark);
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    /* Artistic Side Navigation Arrows */
+    .side-nav-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+      padding: 16px 10px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    .side-nav-arrow.left {
+      left: max(14px, calc(50vw - 505px));
+    }
+
+    .side-nav-arrow.right {
+      right: max(14px, calc(50vw - 505px));
+    }
+
+    .side-nav-arrow svg {
+      width: 68px;
+      height: 150px;
+      overflow: visible;
+      filter: drop-shadow(0 8px 18px rgba(8, 24, 51, 0.22));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    .side-nav-arrow .arrow-diamond {
+      transform-origin: center;
+      transition: transform 0.45s ease, fill 0.35s ease;
+    }
+
+    .side-nav-arrow .arrow-chevron {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .side-nav-arrow .arrow-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--navy);
+      opacity: 0.88;
+      transition: opacity 0.3s ease, letter-spacing 0.3s ease, color 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .side-nav-arrow:hover {
+      filter: drop-shadow(0 0 14px rgba(166, 127, 66, 0.45));
+    }
+
+    .side-nav-arrow.left:hover .arrow-chevron {
+      transform: translateX(-6px);
+    }
+
+    .side-nav-arrow.right:hover .arrow-chevron {
+      transform: translateX(6px);
+    }
+
+    .side-nav-arrow:hover .arrow-diamond {
+      fill: rgba(204, 165, 102, 0.35);
+    }
+
+    .side-nav-arrow:hover .arrow-label {
+      opacity: 1;
+      color: var(--gold-dark);
+      letter-spacing: 0.24em;
+    }
+
+    /* Optional subtle toolbar above the page (hidden when printing) */
+    .toolbar {
+      width: 100%;
+      max-width: 794px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .print-btn {
+      background-color: var(--navy);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .print-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* A4 Brochure Sheet */
+    .page-sheet {
+      width: 100%;
+      max-width: 794px;
+      min-height: 1123px;
+      background-color: var(--white);
+      box-shadow: 0 18px 45px rgba(8, 24, 51, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Top Navy & Gold Header */
+    .doc-header {
+      background-color: var(--navy);
+      padding: 26px 40px 22px;
+      text-align: center;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .diamond-emblem {
+      width: 46px;
+      height: 46px;
+      transform: rotate(45deg);
+      border: 1.8px solid var(--gold);
+      position: relative;
+    }
+
+    .diamond-emblem::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 1.8px;
+      background-color: var(--gold);
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+    }
+
+    .diamond-emblem::after {
+      content: "";
+      position: absolute;
+      height: 100%;
+      width: 1.8px;
+      background-color: var(--gold);
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+    }
+
+    .brand-name {
+      font-size: clamp(1.85rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    .header-breadcrumb {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    .header-breadcrumb span {
+      color: var(--gold);
+      margin: 0 6px;
+    }
+
+    /* Main Document Body */
+    .doc-body {
+      flex: 1;
+      padding: 36px 52px 48px;
+    }
+
+    .section-heading {
+      display: inline-block;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.03em;
+      padding-bottom: 6px;
+      border-bottom: 3px solid var(--gold);
+      margin-bottom: 24px;
+    }
+
+    /* Service Blocks */
+    .service-block {
+      padding: 18px 0 22px;
+      border-bottom: 1px solid var(--line-gray);
+      transition: background-color 0.2s ease;
+    }
+
+    .service-block:first-of-type {
+      padding-top: 4px;
+    }
+
+    .service-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 8px;
+    }
+
+    .service-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .toggle-indicator {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      opacity: 0.75;
+      transition: transform 0.2s ease;
+    }
+
+    .service-desc {
+      font-size: 0.94rem;
+      line-height: 1.52;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .cover-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .cover-list {
+      list-style: none;
+      padding-left: 16px;
+    }
+
+    .cover-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.93rem;
+      line-height: 1.62;
+      color: var(--text-dark);
+    }
+
+    .cover-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 1.05rem;
+      line-height: 1.52;
+    }
+
+    .service-details.collapsed {
+      display: none;
+    }
+
+    /* Bottom Gold Footer */
+    .doc-footer {
+      background-color: var(--gold);
+      color: var(--navy);
+      text-align: center;
+      padding: 15px 24px 14px;
+    }
+
+    .footer-contact {
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px 10px;
+      margin-bottom: 5px;
+    }
+
+    .footer-contact a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .footer-contact a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* Responsive adjustments so arrows never overlap the brochure sheet */
+    @media (max-width: 1020px) {
+      .side-nav-arrow {
+        position: static;
+        transform: none;
+        flex-direction: row;
+        padding: 8px 16px;
+        background: var(--navy);
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        border-radius: 40px;
+        box-shadow: 0 6px 16px rgba(8, 24, 51, 0.2);
+      }
+
+      .side-nav-arrow .arrow-label {
+        color: var(--gold);
+      }
+
+      .side-nav-arrow svg {
+        width: 42px;
+        height: 42px;
+      }
+
+      .mobile-nav-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        max-width: 794px;
+        margin-bottom: 14px;
+      }
+    }
+
+    @media (min-width: 1021px) {
+      .mobile-nav-row {
+        display: contents;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .doc-body {
+        padding: 28px 24px 36px;
+      }
+
+      .doc-header {
+        padding: 22px 20px 18px;
+      }
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+
+      .toolbar,
+      .side-nav-arrow,
+      .mobile-nav-row,
+      .toggle-indicator {
+        display: none !important;
+      }
+
+      .page-sheet {
+        box-shadow: none;
+        max-width: 100%;
+        min-height: 100vh;
+      }
+
+      .service-details.collapsed {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Interactive Helper Toolbar -->
+  <div class="toolbar">
+    <button type="button" class="print-btn" id="printPageBtn">Print / Save as PDF</button>
+  </div>
+
+  <div class="mobile-nav-row">
+    <!-- LEFT ARTISTIC ARROW (Replace href="#" with your target page URL) -->
+    <a href="#previous-page" class="side-nav-arrow left" aria-label="Previous Page">
+      <svg viewBox="0 0 80 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Top & Bottom Ornamental Filigree Lines -->
+        <path d="M58 14 C58 42, 42 54, 42 74" stroke="#a67f42" stroke-width="1.3" stroke-opacity="0.7" />
+        <path d="M58 166 C58 138, 42 126, 42 106" stroke="#a67f42" stroke-width="1.3" stroke-opacity="0.7" />
+        <circle cx="58" cy="12" r="2.6" fill="#a67f42" />
+        <circle cx="58" cy="168" r="2.6" fill="#a67f42" />
+
+        <!-- Outer Art-Deco Diamond Frame -->
+        <polygon class="arrow-diamond" points="42,52 68,90 42,128 16,90" stroke="#a67f42" stroke-width="1.6" fill="rgba(8, 24, 51, 0.92)" />
+        <!-- Inner Crosshair Accent matching brand emblem -->
+        <line x1="42" y1="62" x2="42" y2="118" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.5" />
+        <line x1="24" y1="90" x2="60" y2="90" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.5" />
+
+        <!-- Double-Layered Artistic Chevron -->
+        <g class="arrow-chevron">
+          <polyline points="46,72 28,90 46,108" stroke="#dfb97a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points="53,77 40,90 53,103" stroke="#cca566" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="22,90 27,86 27,94" fill="#dfb97a" />
+        </g>
+      </svg>
+      <span class="arrow-label">Prev</span>
+    </a>
+
+    <!-- RIGHT ARTISTIC ARROW (Replace href="#" with your target page URL) -->
+    <a href="#next-page" class="side-nav-arrow right" aria-label="Next Page">
+      <svg viewBox="0 0 80 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Top & Bottom Ornamental Filigree Lines -->
+        <path d="M22 14 C22 42, 38 54, 38 74" stroke="#a67f42" stroke-width="1.3" stroke-opacity="0.7" />
+        <path d="M22 166 C22 138, 38 126, 38 106" stroke="#a67f42" stroke-width="1.3" stroke-opacity="0.7" />
+        <circle cx="22" cy="12" r="2.6" fill="#a67f42" />
+        <circle cx="22" cy="168" r="2.6" fill="#a67f42" />
+
+        <!-- Outer Art-Deco Diamond Frame -->
+        <polygon class="arrow-diamond" points="38,52 64,90 38,128 12,90" stroke="#a67f42" stroke-width="1.6" fill="rgba(8, 24, 51, 0.92)" />
+        <!-- Inner Crosshair Accent matching brand emblem -->
+        <line x1="38" y1="62" x2="38" y2="118" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.5" />
+        <line x1="20" y1="90" x2="56" y2="90" stroke="#cca566" stroke-width="0.9" stroke-opacity="0.5" />
+
+        <!-- Double-Layered Artistic Chevron -->
+        <g class="arrow-chevron">
+          <polyline points="34,72 52,90 34,108" stroke="#dfb97a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points="27,77 40,90 27,103" stroke="#cca566" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="58,90 53,86 53,94" fill="#dfb97a" />
+        </g>
+      </svg>
+      <span class="arrow-label">Next</span>
+    </a>
+  </div>
+
+  <!-- Brochure Page 3 -->
+  <article class="page-sheet">
+    <div>
+      <!-- Header -->
+      <header class="doc-header">
+        <div class="logo-wrap">
+          <div class="diamond-emblem" aria-hidden="true"></div>
+        </div>
+        <h1 class="brand-name">NALAENTLE</h1>
+        <div class="brand-sub">BUSINESS CONSULTING</div>
+        <div class="header-breadcrumb">
+          OUR SERVICES <span>&bull;</span> LEADERSHIP, TALENT &amp; PERFORMANCE
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="doc-body">
+        <h2 class="section-heading">SERVICES &nbsp;(1 of 2)</h2>
+
+        <!-- Service 1 -->
+        <section class="service-block" data-service>
+          <div class="service-title-row">
+            <h3 class="service-title">1. Leadership Coaching &amp; Training</h3>
+            <span class="toggle-indicator">&#9662;</span>
+          </div>
+          <div class="service-details">
+            <p class="service-desc">
+              Building confident, accountable, people-centred leaders at all levels. From new managers to executives, we develop leaders who inspire, decide clearly, and deliver.
+            </p>
+            <div class="cover-label">What we cover:</div>
+            <ul class="cover-list">
+              <li>Executive coaching and one-on-one leadership coaching</li>
+              <li>Emerging leaders and new manager programmes</li>
+              <li>Leading teams, difficult conversations, and accountability</li>
+              <li>Self-awareness, communication, and decision-making</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Service 2 -->
+        <section class="service-block" data-service>
+          <div class="service-title-row">
+            <h3 class="service-title">2. Talent Management Training &amp; Coaching</h3>
+            <span class="toggle-indicator">&#9662;</span>
+          </div>
+          <div class="service-details">
+            <p class="service-desc">
+              Attracting, developing, retaining and growing the right talent. We help you build a strong talent pipeline so your business is not dependent on one person.
+            </p>
+            <div class="cover-label">What we cover:</div>
+            <ul class="cover-list">
+              <li>Talent identification, talent reviews, and succession planning</li>
+              <li>Career development frameworks and growth plans</li>
+              <li>Coaching for high-potential employees and managers</li>
+              <li>Retention, engagement, and building future leaders</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Service 3 -->
+        <section class="service-block" data-service>
+          <div class="service-title-row">
+            <h3 class="service-title">3. Performance Management Training &amp; Coaching</h3>
+            <span class="toggle-indicator">&#9662;</span>
+          </div>
+          <div class="service-details">
+            <p class="service-desc">
+              Building a culture of high performance through clear goals, feedback, coaching, and fair, consistent systems. Performance becomes a conversation, not a once-a-year form.
+            </p>
+            <div class="cover-label">What we cover:</div>
+            <ul class="cover-list">
+              <li>Setting clear goals, KPIs, and expectations</li>
+              <li>Giving feedback, coaching underperformance, and recognition</li>
+              <li>Coaching for managers and employees to improve results</li>
+              <li>Performance reviews, improvement plans, and accountability</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Gold Footer -->
+    <footer class="doc-footer">
+      <div class="footer-contact">
+        <span>Phone <a href="tel:0691291439">069 129 1439</a></span>
+        <span>&bull;</span>
+        <span><a href="mailto:info@nalaentlesolutions.com">info@nalaentlesolutions.com</a></span>
+        <span>&bull;</span>
+        <span><a href="https://www.nalaentle.com" target="_blank" rel="noopener noreferrer">www.nalaentle.com</a></span>
+      </div>
+      <div class="footer-meta">
+        Page 3 &nbsp;&bull;&nbsp; We help businesses grow, innovate, and succeed
+      </div>
+    </footer>
+  </article>
+
+  <script>
+    // Toggle expand/collapse when clicking a service heading
+    document.querySelectorAll("[data-service]").forEach((block) => {
+      const header = block.querySelector(".service-title-row");
+      const details = block.querySelector(".service-details");
+      const arrow = block.querySelector(".toggle-indicator");
+
+      header.addEventListener("click", () => {
+        const isCollapsed = details.classList.toggle("collapsed");
+        arrow.innerHTML = isCollapsed ? "&#9656;" : "&#9662;";
+      });
+    });
+
+    // Print / Save as PDF button
+    document.getElementById("printPageBtn").addEventListener("click", () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
